@@ -1,39 +1,29 @@
 <html>
 
 <head>
-	<title>Suits Game</title>
-<link rel="icon" type="image/png" href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRiYW0LurqYQJPA-2fuC7VLhR0SPnqXehcHCgt_4XW2b3nfL0BsqhRVAbDP:https://cmg-cmg-rd-20021-prod.cdn.arcpublishing.com/resizer/v2/3QFDCE5HDVCSJPCRD7ONUGEOJY.jpg%3Fsmart%3Dtrue%26auth%3D83c4019a92cbc1fae8430e09655a9bf2cdb0a702d2e756f9c7fcd554d13aa012%26width%3D1920%26height%3D1080&s=10">
-
-	<link href="https://fonts.googleapis.com/css2?family=Sniglet&display=swap" rel="stylesheet">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>The Suits Matching Game</title>
 	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
 	<script type="text/javascript" src="logic.js"></script>
 	<link rel="stylesheet" href="style.css">
-
-	<style>
-		
-		/* Add your css here */
-
-
-	</style>
 </head>
 
 <body>
-<!-- Add your html here -->
-<div id="game-wrapper">
-  <h1>Suits Game</h1>
-</div>
-<div id="game-wrapper">
-  <h1> The Matching Game</h1>
-  <div id="match-grid">
-  </div>
-</div>
-<div id="game-wrapper">
-  <h1> The Suit's Matching Game</h1>
-  <div id="match-grid">
-  </div>
-  <a onclick="start()">RESTART</a>
-</div>
-
+	<main id="game-wrapper">
+		<p class="game-kicker">The Suits files · Memory round</p>
+		<h1>Name that face.</h1>
+		<p class="game-intro">Find all nine matching pairs. Keep your moves low and your memory sharp.</p>
+		<section class="game-toolbar" aria-label="Game stats and controls">
+			<dl class="game-stats">
+				<div><dt>Moves</dt><dd id="move-count">0</dd></div>
+				<div><dt>Pairs</dt><dd id="pair-count">0 / 9</dd></div>
+				<div><dt>Time</dt><dd id="game-time">00:00</dd></div>
+			</dl>
+			<button id="restart" type="button" onclick="start()">Deal again ↻</button>
+		</section>
+		<p id="game-status" aria-live="polite">Pick a card to start the clock.</p>
+		<div id="match-grid" aria-label="Matching cards"></div>
+	</main>
 
 	<script>
 		/* Add the images in following array */

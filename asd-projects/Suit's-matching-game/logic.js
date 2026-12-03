@@ -1,98 +1,117 @@
 
-console.log('starting');
-
 var allImages = [];
 var shuffledImages = [];
-var matchedImages = [];
+var matchedPairs = 0;
+var moves = 0;
+var elapsedSeconds = 0;
+var gameTimer;
+var waitingForMatch = false;
+var cardGuess = [];
+
 function start() {
-    matchedImages = [];
+    clearInterval(gameTimer);
+    matchedPairs = 0;
+    moves = 0;
+    elapsedSeconds = 0;
+    waitingForMatch = false;
     cardGuess = [];
-    cardMatched = [];
-    $('#match-alerts').hide();
-    // randomize images : pick a random from images, add it twice to allImages, shuffle and save in matched images
     $('#match-grid').html('');
     allImages = [];
     shuffledImages = [];
+    $('#move-count').text(moves);
+    $('#pair-count').text('0 / 9');
+    $('#game-time').text('00:00');
+    $('#game-status').text('Pick a card to start the clock.').removeClass('is-complete');
+
     for (var i = 0; i < 9; i++) {
         randomizeImages();
     }
     shuffledImages = shuffleArray(allImages);
-    // creates 18 card images
+
     for (var i = 0; i < 18; i++) {
-        var cardDiv =
-            "<div class='card-container' id='card-" +
-            i +
-            "'><div class='card card_front'></div><div class='card card_back'><img draggable='false' src='" +
-            shuffledImages[i] +
-            "' ></div></div>";
+        var cardDiv = "<button class='card-container' type='button' id='card-" + i +
+            "' data-match='" + shuffledImages[i].matchId +
+            "' aria-label='Hidden card'><span class='card card_front' aria-hidden='true'></span>" +
+            "<span class='card card_back' aria-hidden='true'><img draggable='false' alt='' src='" +
+            shuffledImages[i].src + "'></span></button>";
         $('#match-grid').append(cardDiv);
     }
     addFlip();
 }
+
 function randomizeImages() {
-    // get a random image from the list of images
     var randomNum = Math.floor(Math.random() * images.length);
-    console.log(randomNum);
-    var randomImage = images[randomNum];
-    for (var i = 0; i < 2; i++) {
-        allImages.push(randomImage);
-    }
-    console.log('all images', allImages);
+    var matchId = 'pair-' + randomNum;
+    allImages.push({ src: images[randomNum], matchId: matchId });
+    allImages.push({ src: images[randomNum], matchId: matchId });
     return allImages;
 }
-// flips the card that is clicked
-var cardHTML;
-var cardID;
-var cardGuess = [];
-var cardMatched = [];
+
 function addFlip() {
-    var card = $('.card-container');
-    // What happens when a card is clicked
-    card.on('click', function(event) {
+    $('.card-container').on('click', function() {
+        if (waitingForMatch || $(this).hasClass('is-flipped') || $(this).hasClass('matched')) return;
+
+        if (moves === 0 && cardGuess.length === 0) {
+            gameTimer = setInterval(updateTimer, 1000);
+        }
+
         $(this).addClass('is-flipped');
-        cardID = $(this).attr('id');
-        // check to see if card can be clicked on
-        if (cardID == cardGuess[0]) return;
-        if ($(this).hasClass('matched')) return;
-        cardGuess.push(cardID);
-        console.log('GUESS', cardGuess);
-        if (cardGuess.length == 2) {
-            var card1 = document.getElementById(cardGuess[0]);
-            var card2 = document.getElementById(cardGuess[1]);
+        $(this).attr('aria-label', 'Revealed card');
+        cardGuess.push(this);
+
+        if (cardGuess.length === 2) {
+            moves++;
+            $('#move-count').text(moves);
+            var card1 = cardGuess[0];
+            var card2 = cardGuess[1];
             cardGuess = [];
-            setTimeout(() => checkAnswers(card1, card2), 1000);
+            waitingForMatch = true;
+            setTimeout(function() {
+                checkAnswers(card1, card2);
+                waitingForMatch = false;
+            }, 700);
         }
     });
 }
+
 function checkAnswers(card1, card2) {
-    console.log('matching');
-    if (card1.innerHTML == card2.innerHTML) {
-        console.log('YES');
-        cardMatched.push(card1, card2);
+    if (card1.dataset.match === card2.dataset.match) {
         card1.classList.add('matched');
         card2.classList.add('matched');
-        alert("Match!");
+        card1.disabled = true;
+        card2.disabled = true;
+        card1.setAttribute('aria-label', 'Matched pair');
+        card2.setAttribute('aria-label', 'Matched pair');
+        matchedPairs++;
+        $('#pair-count').text(matchedPairs + ' / 9');
+        $('#game-status').text('Pair found. Nice work.');
     } else {
-        console.log('NO');
         card1.classList.remove('is-flipped');
         card2.classList.remove('is-flipped');
+        card1.setAttribute('aria-label', 'Hidden card');
+        card2.setAttribute('aria-label', 'Hidden card');
+        $('#game-status').text('No match. Give it another go.');
     }
-    if (cardMatched.length == shuffledImages.length) {
-        setTimeout(() => alert('Winner winner, turkey dinner!'), 500);
+
+    if (matchedPairs === 9) {
+        clearInterval(gameTimer);
+        $('#game-status').text('All pairs found. Case closed!').addClass('is-complete');
     }
 }
-function alertMatch(alertMsg) {
-    var message = alertMsg;
-    $('#match-alerts').html(message).show();
-    setTimeout(function() {
-        $('#match-alerts').hide();
-    }, 1000);
+
+function updateTimer() {
+    elapsedSeconds++;
+    var minutes = Math.floor(elapsedSeconds / 60);
+    var seconds = elapsedSeconds % 60;
+    $('#game-time').text(
+        String(minutes).padStart(2, '0') + ':' + String(seconds).padStart(2, '0')
+    );
 }
-//  Durstenfeld shuffle, a function to shuffle arrays
+
 function shuffleArray(array) {
     for (let i = array.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
-        [ array[i], array[j] ] = [ array[j], array[i] ];
+        [array[i], array[j]] = [array[j], array[i]];
     }
     return array;
 }
