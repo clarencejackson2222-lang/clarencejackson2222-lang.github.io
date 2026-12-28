@@ -10,21 +10,31 @@
 </head>
 
 <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <div id="all-contents">
         <nav>
-            <h1>Clarence Jackson</h1>
+            <div class="brand">Clarence Jackson</div>
             <ul id="nav-ul">
                 <li class="nav-li"><a href="index.html">Home</a></li>
-                <li class="nav-li"><a href="portfolio.html">Portfolio</a></li>
+                <li class="nav-li"><a href="portfolio.html" aria-current="page">Portfolio</a></li>
             </ul>
         </nav>
 
-        <main>
+        <div class="model-stage" aria-label="Interactive abstract 3D sculpture">
+            <canvas class="model-canvas" data-model="sculpture"></canvas>
+            <p class="model-caption">Form 01 · Interactive study</p>
+        </div>
+
+        <main id="main-content">
             <div class="content">
                 <header>
-                    <h1>Portfolio</h1>
-                    <p>Student • Entrepreneur • Builder • Technology &amp; Logistics</p>
-                    <p><strong>Email:</strong> <a href="mailto:clarence.jackson222@icloud.com">clarence.jackson222@icloud.com</a></p>
+                    <p class="eyebrow">Selected work · 2026</p>
+                    <h1>Building toward companies, systems, and stories that can outlast me.</h1>
+                    <p class="lede">A working record of projects I’ve built, concepts I’m developing, and ideas I’m researching across business and technology.</p>
+                    <p class="opening-actions">
+                        <a class="primary-link" href="#featured-heading">View featured work</a>
+                        <a href="#original-projects-heading">Browse coding projects</a>
+                    </p>
                 </header>
 
                 <section aria-labelledby="about-heading">
@@ -131,7 +141,8 @@
                 </section>
 
                 <section aria-labelledby="original-projects-heading">
-                    <h2 id="original-projects-heading">FSD Projects</h2>
+                    <h2 id="original-projects-heading">Original Projects</h2>
+                    <h3>FSD Projects</h3>
                     <ul class="portfolio-links">
                         <li><a href="fsd-projects/platformer/">Platformer: A cannon-dodging adventure game for Halleb0t</a></li>
                         <li><a href="fsd-projects/bouncing-box/">Bouncing Box: A fun introduction to web game development</a></li>
@@ -139,7 +150,7 @@
                         <li><a href="fsd-projects/runtime/">Runtime: Fearless HalleBot goes on a side-scrolling adventure</a></li>
                     </ul>
 
-                    <h2>ASD Projects</h2>
+                    <h3>ASD Projects</h3>
                     <ul class="portfolio-links">
                         <li><a href="asd-projects/data-shapes">Data Shapes: Iteration practice with patterns</a></li>
                         <li><a href="asd-projects/debugging-exercise">Debugging Exercise: A debugging exercise</a></li>
@@ -149,7 +160,7 @@
                         <li><a href="asd-projects/sorting">Sorting Exercise: An exercise on sorting algorithms</a></li>
                     </ul>
 
-                    <h3>Mini Projects</h3>
+                    <h4>Mini Projects</h4>
                     <ul class="portfolio-links">
                         <li><a href="asd-projects/dice-app">Dice App: A simple, interactive dice app built using jQuery</a></li>
                          <li><a href="asd-projects/matching-game">Matching Game: A simple memory matching game</a></li>
@@ -194,6 +205,7 @@
             </div>
         </main>
     </div>
+    <script src="model.js"></script>
+    <script src="scroll-animation.js"></script>
 </body>
-
 </html>

@@ -9,26 +9,36 @@
 </head>
 
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <div id="all-contents">
     <nav>
-      <h1>Clarence Jackson</h1>
+      <div class="brand">Clarence Jackson</div>
       <ul id="nav-ul">
-        <li class="nav-li"><a href="index.html">Home</a></li>
+        <li class="nav-li"><a href="index.html" aria-current="page">Home</a></li>
         <li class="nav-li"><a href="portfolio.html">Portfolio</a></li>
       </ul>
     </nav>
 
-    <main>
+    <div class="model-stage" aria-label="Interactive abstract 3D sculpture">
+      <canvas class="model-canvas" data-model="sculpture"></canvas>
+      <p class="model-caption">Form 01 · Interactive study</p>
+    </div>
+
+    <main id="main-content">
       <div class="sidebar">
         <img class="Sidebar-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRwmtpSDJGw4qJQ8HXeoI5SMYFXuH2XuQy1pASFrE3VqA&s" alt="Clarence Jackson" />
+        <p class="sidebar-note">Student, builder, and founder-in-progress.</p>
       </div>
 
       <div class="contents">
         <header>
-          <h2>Clarence Jackson</h2>
-          <p><strong>Student • Entrepreneur • Builder • Future Business Leader</strong></p>
-          <p>I build, research, and develop ideas across business, technology, logistics, software, and creative projects.</p>
-          <p><a href="mailto:clarence.jackson222@icloud.com">clarence.jackson222@icloud.com</a></p>
+          <p class="eyebrow">Student · Entrepreneur · Builder</p>
+          <h1>I’m Clarence Jackson. I turn ambitious ideas into things people can use.</h1>
+          <p class="lede">I’m learning by building across business, software, logistics, technology, and creative projects.</p>
+          <p class="opening-actions">
+            <a class="primary-link" href="#featured">See what I’m building</a>
+            <a href="portfolio.html">Explore the full portfolio</a>
+          </p>
         </header>
 
         <section id="about">
@@ -125,5 +135,7 @@
       </div>
     </main>
   </div>
+  <script src="model.js"></script>
+  <script src="scroll-animation.js"></script>
 </body>
 </html>
