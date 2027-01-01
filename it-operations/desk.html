@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#080d19"><title>Service Desk — Clarence Jackson</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="workspace.css"></head>
+<body class="workspace-page">
+  <a class="skip" href="#workspace-main">Skip to content</a>
+  <header class="site-header"><div class="workspace-header"><a class="brand" href="index.html"><span class="brand-mark">CJ<span></span></span><span class="brand-name">Service Desk<small>IT OPERATIONS</small></span></a><a class="github-link" href="index.html">Portfolio <i data-icon="arrow-up"></i></a></div></header>
+  <div class="workspace-layout">
+    <aside class="workspace-sidebar">
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav class="workspace-nav" aria-label="Service desk sections">
+        <button data-view="overview"><i data-icon="grid"></i> Overview</button>
+        <button data-view="tickets"><i data-icon="ticket"></i> Tickets</button>
+        <button data-view="directory"><i data-icon="users"></i> Directory</button>
+        <button data-view="remote"><i data-icon="monitor"></i> Remote access</button>
+        <button data-view="knowledge"><i data-icon="book"></i> Knowledge</button>
+        <button data-view="activity"><i data-icon="activity"></i> Activity</button>
+        <button class="mobile-settings" data-view="settings"><i data-icon="settings"></i> Settings</button>
+      </nav>
+      <div class="sidebar-bottom"><button data-view="settings"><i data-icon="settings"></i> Workspace settings</button><div class="mode-label"><span class="status-dot"></span><span id="mode-label">Browser demo</span></div></div>
+    </aside>
+    <main id="workspace-main" class="workspace-main" tabindex="-1"><div id="workspace-content"></div></main>
+  </div>
+  <dialog id="modal" class="modal"><div id="modal-content"></div></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="icons.js"></script><script src="data.js"></script><script src="desk.js"></script>
+</body></html>

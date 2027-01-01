@@ -1,0 +1,4 @@
+[
+  {"id": "WS-001", "name": "Approved support workstation", "host": "support-ws01.example.invalid"},
+  {"id": "SRV-001", "name": "Approved application server", "host": "app01.example.invalid"}
+]
