@@ -1,5 +1,7 @@
 # Clarence Jackson · Portfolio website
 
+[![IT Operations checks](https://github.com/clarencejackson2222-lang/clarencejackson2222-lang.github.io/actions/workflows/it-operations-checks.yml/badge.svg)](https://github.com/clarencejackson2222-lang/clarencejackson2222-lang.github.io/actions/workflows/it-operations-checks.yml)
+
 A static portfolio site featuring personal project pages, interactive web studies, coding coursework, and the IT Systems portfolio.
 
 ## Visit
