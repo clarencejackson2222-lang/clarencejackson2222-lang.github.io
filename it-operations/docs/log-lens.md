@@ -6,7 +6,7 @@ Inspect timestamped operational events and identify repeated messages.
 
 ## Walkthrough
 
-1. Open [Log Lens](../project.html?id=logs).
+1. Open [Log Lens](https://clarencejackson2222-lang.github.io/it-operations/project.html?id=logs).
 2. Load the sample or paste plain-text events.
 3. Select Analyze and filter by severity.
 4. Review recurring events and unparsed lines.
