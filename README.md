@@ -35,6 +35,7 @@ Visit http://localhost:8000/. For the optional IT Service Desk API, run python s
 
 ## Documentation
 
+- [Coursework index](docs/coursework-index.md)
 - [IT project index](it-operations/README.md)
 - [Service desk architecture](it-operations/docs/architecture.md)
 - [Windows integrations](it-operations/docs/integrations.md)
