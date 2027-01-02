@@ -1,0 +1,38 @@
+name: IT Operations checks
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'it-operations/**'
+      - '.github/workflows/it-operations-checks.yml'
+  pull_request:
+    paths:
+      - 'it-operations/**'
+      - '.github/workflows/it-operations-checks.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: it-operations
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Test service desk API
+        run: python -m unittest discover -s tests -v
+      - name: Check browser scripts
+        run: |
+          for file in icons.js site.js data.js desk.js project.js; do
+            node --check "$file"
+          done
