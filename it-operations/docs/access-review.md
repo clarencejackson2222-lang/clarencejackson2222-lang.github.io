@@ -6,7 +6,7 @@ Record entitlement review decisions and their rationale.
 
 ## Walkthrough
 
-1. Open [Access Review](../project.html?id=access).
+1. Open [Access Review](https://clarencejackson2222-lang.github.io/it-operations/project.html?id=access).
 2. Select Review on an entitlement.
 3. Choose Approved, Revoke recommended, or Needs follow-up.
 4. Record the rationale and inspect the review history.
