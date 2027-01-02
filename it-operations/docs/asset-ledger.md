@@ -6,7 +6,7 @@ Track a small device inventory with identifiers, owners, locations, and lifecycl
 
 ## Walkthrough
 
-1. Open the [Asset Ledger](../project.html?id=assets).
+1. Open the [Asset Ledger](https://clarencejackson2222-lang.github.io/it-operations/project.html?id=assets).
 2. Add a device with a unique asset ID.
 3. Edit the record to change its owner or lifecycle status.
 4. Search by device, owner, location, or status.
