@@ -12,6 +12,16 @@ A portfolio of practical IT operations tools. The flagship Service Desk brings t
 | Access Review | Entitlement decisions and review evidence | [Review queue](project.html?id=access) |
 | Operations Lab | Isolated service desk walkthrough | [Lab guide](project.html?id=lab) |
 
+## Project guides
+
+- [Service desk runbook](docs/runbook.md)
+- [Windows integrations](docs/integrations.md)
+- [Operations Lab](docs/lab.md)
+- [Asset Ledger](docs/asset-ledger.md)
+- [Log Lens](docs/log-lens.md)
+- [Access Review](docs/access-review.md)
+- [Architecture](docs/architecture.md)
+
 ## Run locally
 
 Requirements are Python 3.11 or newer and a modern browser. No third-party Python packages are required.
